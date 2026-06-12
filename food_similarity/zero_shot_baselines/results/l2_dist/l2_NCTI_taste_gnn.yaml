@@ -1,0 +1,108 @@
+data:
+  data_dir: data/competition
+  labels_path: data/product_labels_manually_cleaned.csv
+experiment_name: l2_dist/l2_NCTI_taste_gnn
+features:
+  compound:
+    embeddings_cache: ../../../shared/data/caches/taste_gnn_best_compound_embeddings.pkl
+    enabled: true
+    food_atlas_dir: ../../data/food_atlas/v4.0
+    ingredient_agg_method: weighted_average
+    pca_dim: null
+    product_agg_method: weighted_average
+    scaler_type: standard
+    smiles_cache: ../../shared/data/caches/smiles_cache.csv
+    weight: 1.0
+  image:
+    enabled: true
+    model_name: dinov3_vitl16
+    pca_dim: null
+    scaler_type: standard
+    weight: 1.0
+  ingredient_text:
+    enabled: true
+    instruction: 'Instruct: Given a food ingredient list, identify products with similar
+      taste, texture, and sensory properties
+
+      Query:'
+    model_name: Qwen/Qwen3-Embedding-0.6B
+    pca_dim: null
+    scaler_type: standard
+    weight: 1.0
+  nutrition_cheese:
+    categories:
+    - Cheddar_Cheese
+    - Mozzarella
+    columns:
+    - Total Fat (g)
+    - Sodium (mg)
+    - Total Carbohydrate (g)
+    convert_to_grams: true
+    enabled: true
+    normalize_per_100g: true
+    pca_dim: null
+    scaler_type: standard
+    weight: 1.0
+  nutrition_meat:
+    categories:
+    - Bacon
+    - Bratwurst
+    - Breakfast_Sausages
+    - Burgers
+    - Chicken_Strips
+    - Breaded_Chicken_Filet
+    - Unbreaded_Chicken_Breast
+    - Deli_Ham
+    - Deli_Turkey
+    - Hot_Dogs
+    - Meatballs
+    - Nuggets
+    - Pulled_Pork
+    - Steak
+    columns:
+    - Total Fat (g)
+    - Sodium (mg)
+    - Protein (g)
+    - Dietary Fiber (g)
+    convert_to_grams: true
+    enabled: true
+    normalize_per_100g: true
+    pca_dim: null
+    scaler_type: standard
+    weight: 1.0
+  nutrition_nonsweet_dairy:
+    categories:
+    - Butter
+    - Cream_Cheese
+    - Sour_Cream
+    - Creamer
+    - Milk
+    - Barista_Milk
+    columns:
+    - Total Fat (g)
+    - Sodium (mg)
+    convert_to_grams: true
+    enabled: true
+    normalize_per_100g: true
+    pca_dim: null
+    scaler_type: standard
+    weight: 1.0
+  nutrition_sweet_dairy:
+    categories:
+    - Ice_Cream_Hard_Serve
+    - Yogurt
+    columns:
+    - Total Fat (g)
+    - Total Sugars (g)
+    convert_to_grams: true
+    enabled: true
+    normalize_per_100g: true
+    pca_dim: null
+    scaler_type: standard
+    weight: 1.0
+missing_feature_strategy: skip
+model:
+  distance_metric: l2
+  normalization_method: rank
+  type: distance_predictor
+random_seed: 42

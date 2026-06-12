@@ -1,0 +1,8 @@
+data/splits/
+results/
+__pycache__/
+*.pyc
+.DS_Store
+wandb/
+*.ckpt
+*.pt

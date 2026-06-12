@@ -1,0 +1,15 @@
+base_config: molecular/configs/dmpnn_base.yaml
+
+# Principled grid for selecting a single best D-MPNN config.
+#
+# SMILES augmentation is intentionally NOT a lever: chemprop's D-MPNN is
+# permutation-invariant over atoms, so 10 random SMILES of the same molecule
+# parse to the same graph and yield identical forward passes.  That trick
+# only helps sequence models like FART Augmented.
+#
+# Levers swept: class_weighting, dropout, depth.
+# Selection rule: highest val_macro_f1 on fart_val.csv.
+sweep:
+  training.class_weighting: ["none", "sqrt_inverse_frequency", "inverse_frequency"]
+  model.dropout:            [0.0, 0.2]
+  model.depth:              [3, 5]
